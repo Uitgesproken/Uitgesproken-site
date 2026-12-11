@@ -19,14 +19,24 @@ function loadGoogleAnalytics() {
   gtag('config', GA_MEASUREMENT_ID);
 }
 
-function initCookieConsent() {
-  const consent = localStorage.getItem('uitgesproken_cookie_consent');
+const CONSENT_KEY = 'uitgesproken_cookie_consent';
 
-  if (consent === 'accepted') {
-    loadGoogleAnalytics();
-    return;
-  }
-  if (consent === 'declined') return;
+// Zet Google Analytics uit en wis de _ga-cookies na het intrekken van toestemming.
+function disableGoogleAnalytics() {
+  window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+  const host = location.hostname;
+  const domains = ['', host, `.${host}`, `.${host.replace(/^www\./, '')}`];
+  document.cookie.split(';').forEach((cookie) => {
+    const name = cookie.split('=')[0].trim();
+    if (!name.startsWith('_ga')) return;
+    domains.forEach((domain) => {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain ? `; domain=${domain}` : ''}`;
+    });
+  });
+}
+
+function showCookieBanner() {
+  if (document.querySelector('.cookie-banner')) return;
 
   const banner = document.createElement('div');
   banner.className = 'cookie-banner';
@@ -40,14 +50,34 @@ function initCookieConsent() {
   document.body.appendChild(banner);
 
   banner.querySelector('.cookie-accept').addEventListener('click', () => {
-    localStorage.setItem('uitgesproken_cookie_consent', 'accepted');
+    localStorage.setItem(CONSENT_KEY, 'accepted');
+    window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
     loadGoogleAnalytics();
     banner.remove();
   });
 
   banner.querySelector('.cookie-decline').addEventListener('click', () => {
-    localStorage.setItem('uitgesproken_cookie_consent', 'declined');
+    localStorage.setItem(CONSENT_KEY, 'declined');
+    disableGoogleAnalytics();
     banner.remove();
+  });
+}
+
+function initCookieConsent() {
+  const consent = localStorage.getItem(CONSENT_KEY);
+
+  if (consent === 'accepted') {
+    loadGoogleAnalytics();
+  } else if (consent !== 'declined') {
+    showCookieBanner();
+  }
+
+  // Links "Cookie-instellingen" openen de banner opnieuw, zodat je je keuze kunt wijzigen.
+  document.querySelectorAll('[data-cookie-settings]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      showCookieBanner();
+    });
   });
 }
 
