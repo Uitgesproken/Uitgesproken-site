@@ -1,8 +1,5 @@
 const GA_MEASUREMENT_ID = 'G-C4QCK07N6P';
 
-const SUPABASE_URL = 'https://pzkueizrfuvhogwbhqhc.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_TdozvjZ7LI8IVN2VKsKHnA_C9zmfJ4N';
-
 function loadGoogleAnalytics() {
   if (window.gaLoaded) return;
   window.gaLoaded = true;
@@ -73,43 +70,7 @@ function initLogoAnimation() {
   logo.appendChild(wrap);
 }
 
-function initNewsletterForm() {
-  const form = document.querySelector('.newsletter-form');
-  if (!form) return;
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const wrapper = form.parentElement;
-    const email = form.querySelector('input[type="email"]').value;
-    const submitButton = form.querySelector('button[type="submit"]');
-    submitButton.disabled = true;
-
-    fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Prefer: 'return=minimal',
-      },
-      body: JSON.stringify({ email }),
-    })
-      .then((response) => {
-        if (response.ok || response.status === 409) {
-          wrapper.innerHTML = '<p class="newsletter-success">Bedankt! We laten je weten zodra Uitgesproken live is.</p>';
-        } else {
-          throw new Error('Aanmelding mislukt');
-        }
-      })
-      .catch(() => {
-        submitButton.disabled = false;
-      });
-  });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   initCookieConsent();
   initLogoAnimation();
-  initNewsletterForm();
 });
