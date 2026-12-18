@@ -88,7 +88,7 @@ body {
   border-radius: 12px;
   color: var(--cream);
   font-family: inherit;
-  cursor: not-allowed;
+  text-decoration: none;
   opacity: 0.85;
   transition: opacity 0.2s ease, transform 0.2s ease;
   min-width: 0;
@@ -123,70 +123,6 @@ body {
   letter-spacing: 0.03em;
   white-space: normal;
   line-height: 1.15;
-}
-
-.newsletter {
-  margin-bottom: 2.5rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(251, 234, 217, 0.15);
-}
-
-.newsletter h2 {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-style: oblique 10deg;
-  font-weight: 800;
-  font-variation-settings: 'opsz' 96, 'wdth' 100;
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
-  margin: 0 0 0.75rem;
-}
-
-.newsletter p {
-  max-width: 480px;
-  margin: 0 auto 1.75rem;
-  color: var(--cream-dim);
-}
-
-.newsletter-wrapper {
-  max-width: 420px;
-  margin: 0 auto;
-}
-
-.newsletter-form {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.newsletter-form input[type="email"] {
-  flex: 1 1 220px;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  border: 1.5px solid var(--cream);
-  background: transparent;
-  color: var(--cream);
-  font-family: inherit;
-  font-size: 1rem;
-}
-
-.newsletter-form input[type="email"]::placeholder {
-  color: var(--cream-dim);
-}
-
-.newsletter-form button {
-  padding: 0.85rem 1.5rem;
-  border-radius: 10px;
-  border: 1.5px solid var(--cream);
-  background: var(--cream);
-  color: var(--bg);
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.newsletter-success {
-  color: var(--cream);
-  font-weight: 600;
 }
 
 .site-footer {
